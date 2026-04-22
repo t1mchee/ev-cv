@@ -1,0 +1,137 @@
+/* App styles for DWL Visualization Tool */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fafafa;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 16px;
+  opacity: 0.95;
+  font-weight: 300;
+}
+
+.main-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.visualizations {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 10px;
+}
+
+.viz-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.viz-harberger {
+  border-top: 2px solid #e0e0e0;
+  padding-top: 10px;
+}
+
+.control-sidebar {
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+}
+
+.app-footer {
+  background-color: #333;
+  color: white;
+  padding: 20px 40px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Responsive design */
+@media (max-width: 1400px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .control-sidebar {
+    position: relative;
+    top: 0;
+  }
+
+  .visualizations {
+    order: 2;
+  }
+
+  .control-sidebar {
+    order: 1;
+  }
+
+  .viz-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SVG tooltip styling */
+svg text {
+  user-select: none;
+}
+
+/* Scrollbar styling for control panel */
+.control-sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.control-sidebar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.control-sidebar::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.control-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
